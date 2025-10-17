@@ -1,0 +1,73 @@
+<% layout("/layouts/boilerplate") %>
+
+
+       <body>
+              <h2>
+                     Edit details
+              </h2>
+              <form method="POST" action="/listing/<%=listingsample._id %>?_method=PUT " novalidate
+                     class="needs-validation" enctype="multipart/form-data">
+
+                     <div class="row">
+                            <div class="col-8  offset-2">
+
+                                   <div class="mb-3">
+                                          <label for="title" class="form-label">Enter Title</label>
+                                          <input required type="text" name="listing[title]" class="form-control"
+                                                 value="<%= listingsample.title %>">
+                                          <div class="valid-feedback">
+                                                 looks good!
+                                          </div>
+
+                                   </div>
+                                   <div class="mb-3">
+                                          <label for="description" class="form-label">Add Description</label>
+                                          <textarea type="text" required name="listing[description]"
+                                                 class="form-control">
+                               <%= listingsample.description%>
+                         </textarea>
+                                          <div class="invalid-feedback">
+                                                 Please enter feedback.
+                                          </div>
+                                   </div>
+
+                                   <div class="mb-3">
+                                          <label for="image" class="form-label"> Add New Image</label>
+                                          <input type="file" name="listing[image]" class="form-control"
+                                                 value="<%= listingsample.image %>">
+                                   </div>
+                                   <div class="mb-3">
+                                          <label for="price" class="form-label">Price</label>
+                                          <input required type="text" name="listing[price]" class="form-control"
+                                                 value="<%=    listingsample.price%>">
+                                          <div class="invalid-feedback">
+                                                 Please choose correct price.
+                                          </div>
+                                   </div>
+                                   <div class="mb-3">
+                                          <label for="location" class="form-label">Add Location</label>
+                                          <input required type="text" name="listing[location]" class="form-control"
+                                                 value="<%= listingsample.location %>">
+                                          <div class="invalid-feedback">
+                                                 Please choose correct location.
+                                          </div>
+                                   </div>
+                                   <div class="mb-3">
+                                          <label for="country" class="form-label">Add Country</label>
+                                          <input type="text" name="listing[country]"
+                                                 value="<%= listingsample.country %>" required>
+                                          <div class="invalid-feedback">
+                                                 Please choose correct Country.
+                                          </div>
+                                   </div>
+                            </div>
+
+                     </div>
+                     <button class="btn btn-dark add-btn">submit</button>
+                     <br>
+
+              </form>
+
+
+
+       </body>

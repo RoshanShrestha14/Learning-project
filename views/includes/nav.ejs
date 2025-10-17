@@ -1,0 +1,70 @@
+<style>
+  .search-bar {
+    width: 50%;
+  }
+
+  .btn-search {
+    width: 5rem;
+    border-radius: 1rem;
+    background-color: rgba(255, 64, 64, 0.775);
+    border: none;
+    color: rgb(255, 255, 255);
+  }
+
+  .btn-search:hover {
+    background-color: rgb(255, 0, 0);
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light sticky-top">
+
+
+
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><i class="fa-brands fa-airbnb"></i></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+
+        <li class="nav-item">
+          <a class="nav-link" href="/listing">Explore</a>
+        </li>
+
+      </ul>
+
+    </div>
+    <div class="search-bar">
+      <div class="container-fluid ms-auto">
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Find your Destination" aria-label="Search" />
+          <button class="btn-search" type="submit">Search</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="collapse navbar-collapse " id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listing/new">Airbnb your Home</a>
+        <% if (!currUser){ %>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/signup"><b>SignUp</b></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/login"><b>logIn</b></a>
+          </li>
+          <% } %>
+            <% if (currUser) {%>
+              <li class="nav-item">
+                <a class="nav-link" href="/Logout"><b>logOut</b></a>
+              </li>
+              <% } %>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
